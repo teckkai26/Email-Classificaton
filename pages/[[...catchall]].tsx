@@ -36,6 +36,7 @@ export default function PlasmicLoaderPage(props: {
 }
 
 export const getStaticProps: GetStaticProps = async (context) => {
+  console.log("➡️ getStaticProps called", context.params);
   const { catchall } = context.params ?? {};
   const plasmicPath = typeof catchall === 'string' ? catchall : Array.isArray(catchall) ? `/${catchall.join('/')}` : '/';
   const plasmicData = await PLASMIC.maybeFetchComponentData(plasmicPath);
